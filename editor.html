@@ -1,0 +1,10 @@
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><title>GameForge Editor</title><link rel="stylesheet" href="css/style.css"></head><body>
+<div class="ed"><div class="top"><b id="title">Editor</b><button id="home">🏠 Home</button><button id="save">💾 Opslaan</button><button class="p" id="play">▶ Play</button><button class="d" id="stop">■ Stop</button><button id="pub">🚀 Publiceren</button></div>
+<div class="side"><b>Objecten</b><div class="row"><button data-add="cube">Cube</button><button data-add="sphere">Bol</button><button data-add="cylinder">Cilinder</button><button data-add="plane">Vlak</button></div><div id="objs"></div></div>
+<div id="view"></div>
+<div class="side"><b>Eigenschappen</b><div id="props"><i>Klik een object</i></div></div>
+<div class="code"><div class="side"><b>Scripts (Lua)</b><button id="nscript">+ Nieuw script</button><div id="scripts"></div><button class="d" id="dscript">Script wissen</button></div><textarea id="src" spellcheck="false"></textarea><div id="out">Console…\n</div></div></div>
+<dialog id="dlg"><h3>Publiceren</h3><p><small>Maakt een ZIP met je game als installeerbare app (PWA) + instructies per store.</small></p>
+<button data-t="web">🌐 Web / Vercel</button><button data-t="android">🤖 Google Play (Android)</button><button data-t="ios">🍎 App Store (iOS)</button><button data-t="microsoft">🪟 Microsoft Store</button><button data-t="xbox">🎮 Xbox</button><button data-t="playstation">🎮 PlayStation</button><button data-t="json">📄 Game als .json (delen met vrienden)</button><button id="close">Sluiten</button></dialog>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><script src="https://cdn.jsdelivr.net/npm/fengari-web@0.1.4/dist/fengari-web.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="js/config.js"></script><script src="js/gate.js"></script><script src="js/storage.js"></script><script src="js/engine.js"></script><script src="js/export.js"></script><script src="js/editor.js"></script></body></html>

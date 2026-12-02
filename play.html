@@ -1,0 +1,10 @@
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>Game</title><link rel="manifest" href="manifest.json">
+<style>html,body,#view{margin:0;height:100%;overflow:hidden;background:#000}#log{position:fixed;left:8px;top:8px;color:#fff;font:12px monospace;white-space:pre;text-shadow:0 0 3px #000}#back{position:fixed;right:8px;top:8px}</style></head><body><div id="view"></div><div id="log"></div><a id="back" href="index.html" style="color:#fff">⟵ Home</a>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><script src="https://cdn.jsdelivr.net/npm/fengari-web@0.1.4/dist/fengari-web.js"></script><script src="js/engine.js"></script>
+<script>
+(async()=>{const q=new URLSearchParams(location.search).get("id");let g;
+if(q){g=JSON.parse(localStorage.gf_games||"[]").find(x=>x.id===q)}else{document.getElementById("back").style.display="none";g=await (await fetch("game.json")).json()}
+if(!g){document.body.innerHTML="Game niet gevonden";return}document.title=g.name;const lg=document.getElementById("log");
+Engine.init(document.getElementById("view"));Engine.load(g);Engine.run(g.scripts,s=>{lg.textContent=(lg.textContent+s+"\n").split("\n").slice(-8).join("\n")});
+if("serviceWorker" in navigator&&!q)navigator.serviceWorker.register("sw.js")})();
+</script></body></html>
